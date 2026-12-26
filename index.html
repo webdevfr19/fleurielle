@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fleurielle</title>
+<meta name="claude:search" content="Fleurielle is a pink, girly online shop for handmade fuzzy wire flowers, also called pipe cleaner or chenille stem flowers. Visitors browse a menu of blooms and bouquets, add them to a cart and copy their order.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbd9e6;--card:#fff;--soft:#ffeaf2;--ink:#6b4a57;--rose:#d63f7d;--blush:#f7b8d0;--leaf:#6f9a6a;--on:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#3a1c2b;--card:#4a2437;--soft:#5a2d43;--ink:#ffe3ee;--rose:#ff94bb;--blush:#8a4263;--leaf:#9cc596;--on:#3a1c2b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#3a1c2b;--card:#4a2437;--soft:#5a2d43;--ink:#ffe3ee;--rose:#ff94bb;--blush:#8a4263;--leaf:#9cc596;--on:#3a1c2b;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 15px/1.7 Poppins,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.logo,.stats b{font-family:"Instrument Serif",serif;font-weight:400;line-height:1.05;color:var(--rose)}
+em{font-style:italic;color:var(--rose)}
+h1,h2{color:var(--ink);margin-bottom:16px}
+h1{font-size:clamp(2.8rem,8vw,4.8rem)}h2{font-size:clamp(2.2rem,5vw,3.2rem)}h3{font-size:1.6rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:14px 6%}
+.logo{font-size:2rem;text-decoration:none}
+nav{display:flex;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;padding:4px 12px;border-bottom:2px solid transparent}
+nav a[aria-current]{border-color:var(--rose)}
+.wrap,#p-menu,#p-cart{max-width:1000px;margin:auto;padding:36px 6%}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:28px}
+.hero>div{flex:1 1 300px}
+#heroArt{max-width:440px;margin:auto}
+#heroArt>svg{max-height:none}
+.btn,.tag{display:inline-block;background:var(--rose);color:var(--on);border:0;border-radius:99px;padding:8px 22px;font:600 .9rem Poppins,sans-serif;text-decoration:none;cursor:pointer;margin:6px 0 12px}
+.btn::before,.tag::before{content:"♥  "}
+:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.lace{height:22px;background:radial-gradient(circle,var(--bg) 3px,transparent 3.5px) 0 2px/22px 18px,radial-gradient(circle at 50% 0,var(--card) 14px,transparent 14.5px) 0 0/22px 22px repeat-x}
+.stats{background:var(--card);display:flex;flex-wrap:wrap;justify-content:space-around;text-align:center;gap:16px;padding:22px 6%}
+.stats b{display:block;font-size:2.6rem}
+.flip{transform:scaleY(-1)}
+.stamp,.item{background:radial-gradient(circle,var(--bg) 5px,transparent 5.5px) -8px -8px/16px 16px var(--card);padding:13px;filter:drop-shadow(0 6px 8px #a0305a33)}
+.in{background:var(--soft);padding:12px;text-align:center}
+.collage{display:flex;align-items:center;justify-content:center}
+.collage .stamp{width:55%;rotate:-6deg}
+.collage .stamp+.stamp{rotate:7deg;margin:90px 0 0 -30px}
+svg{display:block;width:100%;max-height:220px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filters button{border:1px solid var(--rose);background:none;color:var(--ink);border-radius:99px;padding:5px 16px;font:inherit;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:26px}
+.item{text-align:center}
+.price{font-weight:600;color:var(--rose)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--card);border-radius:99px;padding:12px 22px;margin-bottom:10px}
+.row b{flex:1 1 160px}
+.row button{border:0;background:var(--soft);color:var(--ink);border-radius:99px;min-width:32px;height:32px;padding:0 10px;cursor:pointer}
+label{display:block;font-weight:600;margin-top:14px}
+input,textarea{width:100%;max-width:420px;padding:10px;border-radius:14px;border:1px solid var(--blush);background:var(--card);color:var(--ink);font:inherit}
+#toast{position:fixed;left:50%;bottom:0;transform:translateX(-50%);margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:99px;width:max-content;max-width:90%}
+#toast:empty{display:none}
+footer{text-align:center;padding:24px;background:var(--card)}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-wrap:break-word}
+button,a{touch-action:manipulation}
+input,textarea{font-size:16px}
+@media(max-width:600px){
+#heroArt{display:none}
+header{justify-content:center;padding:8px 4%;gap:2px}
+header .logo{font-size:1.7rem}
+nav{justify-content:center}
+nav a{padding:8px 9px}
+.wrap,#p-menu,#p-cart{padding:24px 5%}
+.hero{text-align:center}
+.hero>div{flex-basis:100%;min-width:0}
+.stats{display:grid;grid-template-columns:1fr 1fr}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.item{padding:9px}
+.item .in{padding:8px 4px;height:100%}
+.item .btn{padding:8px 10px;font-size:.8rem}
+.item .btn::before{content:none}
+.filters{justify-content:center}
+.row{border-radius:24px;padding:12px;justify-content:space-between}
+.row b{flex:1 1 calc(100% - 80px)}
+.row button{min-width:44px;height:44px}
+.filters button,.btn{min-height:44px}
+.tag,.btn{line-height:28px}
+}
+@media(max-width:340px){.grid{grid-template-columns:1fr}}
+footer nav{justify-content:center;margin:12px 0}
+footer .logo{font-size:2.8rem}
+.bow{font-size:2.2rem}
+.hearts{color:var(--rose);letter-spacing:6px}
+.thumb{width:64px;height:64px;flex:none;background:var(--soft);border-radius:50%;padding:4px}
+.thumb svg{height:100%}
+</style></head><body>
+<header>
+<a class="logo" href="#home">Fleurielle</a>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#cart">Cart (<span id="count">0</span>)</a></nav>
+</header>
+<main>
+<section id="p-home">
+<div class="wrap hero"><div><h1>Where <em>soft petals</em> meet forever</h1><a class="tag" href="#menu">Shop fuzzy blooms</a><p>Handmade wire flowers in sweet, dreamy colors, made for desks, bags and the people you adore.</p></div><div id="heroArt"></div></div>
+<div class="lace flip"></div>
+<div class="stats"><div><b>100%</b>handmade</div><div><b>0</b>watering needed</div><div><b>8</b>sweet designs</div><div><b>₱85</b>starting price</div></div>
+<div class="lace"></div>
+<div class="wrap hero" id="about"><div class="collage" id="collage"></div><div><span class="tag">About us</span><h2>We twist little worlds where <em>soft, pretty things</em> never wilt.</h2><p>Fleurielle is for the girls who love ribbons, pink mornings and keepsakes that last. Every petal is shaped from fuzzy wire, one twist at a time.</p><a class="btn" href="#menu">See the menu</a></div></div>
+</section>
+<section id="p-menu" hidden><h2>Menu</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div></section>
+<section id="p-cart" hidden><h2>Your cart</h2><div id="cart"></div></section>
+</main>
+<div class="lace flip"></div>
+<footer><div class="bow" aria-hidden="true">🎀</div><p class="logo">Fleurielle</p><p><em>soft, pretty things that never wilt</em></p><nav><a href="#home">Home</a><a href="#about">About</a><a href="#menu">Menu</a><a href="#cart">Cart</a></nav><p aria-hidden="true" class="hearts">♡ ✿ ♡ ✿ ♡</p><small>Handmade with love, one twist at a time</small></footer>
+<div id="toast" role="status"></div>
+<script>
+const P=[
+['Rose Darling','Single stems',120,['#e8437f']],
+['Tulip Kiss','Single stems',100,['#ff8fb8']],
+['Sunny Daisy','Single stems',90,['#fff3f7']],
+['Lavender Dream','Single stems',110,['#a98be0']],
+['Blush Trio','Bouquets',350,['#ff8fb8','#ffd1e1','#e8437f']],
+['Garden Party','Bouquets',480,['#a98be0','#ffc24b','#ff8fb8']],
+['Mini Pot Bloom','Keepsakes',180,['#ff6f9f']],
+['Flower Keychain','Keepsakes',85,['#ffb3cd']]
+];
+const $=id=>document.getElementById(id);
+function art(c){
+const n=c.length, heads=c.map((col,i)=>{const x=n>1?45+i*55:100,y=n>1&&i!=1?80:60;
+let s=`<path d="M100 195Q${x} 150 ${x} ${y}" fill="none" stroke="#6f9a6a" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 4"/>`;
+const r=n>1?17:28;
+for(let k=0;k<6;k++){const a=k*Math.PI/3;s+=`<circle cx="${x+r*Math.cos(a)}" cy="${y+r*Math.sin(a)}" r="${r*.65}" fill="${col}" stroke="${col}" stroke-width="7" stroke-dasharray="1.5 3.5"/>`}
+return s+`<circle cx="${x}" cy="${y}" r="${r*.55}" fill="#ffc24b" stroke="#ffc24b" stroke-width="5" stroke-dasharray="1 3"/>`});
+return `<svg viewBox="0 0 200 200" aria-hidden="true">${heads.join('')}<path d="M82 165l18 8 18-8v18l-18-8-18 8z" fill="#c92f6d"/></svg>`}
+// Paste your Apps Script web app URL between the quotes
+const SHEET_URL='';
+let orderId='';
+async function order(b){
+const v=f=>$(f).value.trim();
+if(!v('nm')||!v('ph')||!v('ad'))return toast('Add your name, number and address');
+if(!SHEET_URL)return toast('Ordering is not set up yet');
+orderId=orderId||Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+b.disabled=true;b.textContent='Sending…';
+try{
+const r=await fetch(SHEET_URL,{method:'POST',body:JSON.stringify({id:orderId,name:v('nm'),phone:v('ph'),address:v('ad'),note:v('note'),items:cart})});
+if(!(await r.json()).ok)throw 0;
+cart={};orderId='';save();count();
+$('cart').innerHTML='<p>Thank you! Your order is in. We will message you to confirm payment and delivery. ♡</p>';
+}catch(e){b.disabled=false;b.textContent='Order';toast('Order not sent. Please try again')}}
+const peso=v=>'₱'+v.toLocaleString('en-PH');
+let cart={},filter='All';
+try{const s=JSON.parse(localStorage.getItem('fleurielle')||'{}');for(const k in s)if(P[k]&&s[k]>0)cart[k]=s[k]}catch(e){}
+function save(){try{localStorage.setItem('fleurielle',JSON.stringify(cart))}catch(e){}}
+function count(){$('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+let t;function toast(m){$('toast').textContent=m;clearTimeout(t);t=setTimeout(()=>$('toast').textContent='',2200)}
+function menu(){
+$('filters').innerHTML=['All','Single stems','Bouquets','Keepsakes'].map(f=>`<button data-f="${f}" aria-pressed="${f==filter}">${f}</button>`).join('');
+$('grid').innerHTML=P.map((p,i)=>filter=='All'||filter==p[1]?`<article class="item"><div class="in">${art(p[3])}<h3>${p[0]}</h3><p class="price">${peso(p[2])}</p><button class="btn" data-add="${i}">Add to cart</button></div></article>`:'').join('')}
+function drawCart(){
+const k=Object.keys(cart);
+if(!k.length){$('cart').innerHTML='<p>Your cart is empty. Pick a bloom from the menu.</p><a class="btn" href="#menu">Shop the menu</a>';return}
+const total=k.reduce((a,i)=>a+P[i][2]*cart[i],0);
+$('cart').innerHTML=k.map(i=>`<div class="row"><span class="thumb">${art(P[i][3])}</span><b>${P[i][0]}</b><span><button data-q="${i}" data-d="-1" aria-label="One less">−</button> ${cart[i]} <button data-q="${i}" data-d="1" aria-label="One more">+</button></span><span class="price">${peso(P[i][2]*cart[i])}</span><button data-rm="${i}">Remove</button></div>`).join('')+
+`<h3>Total: ${peso(total)}</h3><label for="nm">Your name</label><input id="nm" autocomplete="name"><label for="ph">Mobile number</label><input id="ph" type="tel" autocomplete="tel"><label for="ad">Delivery address</label><textarea id="ad" rows="2" autocomplete="street-address"></textarea><label for="note">Gift note or color request</label><textarea id="note" rows="3"></textarea><br><button class="btn" id="order">Order</button><p>We use your details only to process this order.</p>`}
+function route(){
+const v=['menu','cart'].includes(location.hash.slice(1))?location.hash.slice(1):'home';
+['home','menu','cart'].forEach(n=>$('p-'+n).hidden=n!=v);
+document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(v=='cart')drawCart();scrollTo(0,0);if(location.hash=='#about')$('about').scrollIntoView()}
+document.addEventListener('click',e=>{
+const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+if(d.f){filter=d.f;menu()}
+if(d.add){cart[d.add]=(cart[d.add]||0)+1;save();count();toast(P[d.add][0]+' added to cart')}
+if(d.q||d.rm){const i=d.q||d.rm,F=['nm','ph','ad','note'],V=F.map(f=>$(f).value);cart[i]=d.rm?0:cart[i]+ +d.d;if(cart[i]<1)delete cart[i];save();count();drawCart();if($('nm'))F.forEach((f,j)=>$(f).value=V[j])}
+if(b.id=='order')order(b)});
+const H=art(['#ff8fb8','#e8437f','#a98be0']);
+let lace='';for(let k=0;k<36;k++){const a=k*Math.PI/18,x=Math.cos(a),y=Math.sin(a);lace+=`<circle cx="${150+128*x}" cy="${150+128*y}" r="17" fill="#fff"/><circle cx="${150+132*x}" cy="${150+132*y}" r="4" fill="#f7b8d0"/>`}
+$('heroArt').innerHTML=`<svg viewBox="0 0 300 300" aria-label="Fuzzy flower bouquet in a lace frame">${lace}<circle cx="150" cy="150" r="128" fill="#fff"/><circle cx="150" cy="150" r="112" fill="#ffeaf2" stroke="#f7b8d0" stroke-width="3" stroke-dasharray="2 6"/>${H.replace('<svg ','<svg x="50" y="45" width="200" height="200" ')}</svg>`;
+$('collage').innerHTML=[['#ff8fb8'],['#a98be0','#ffc24b','#ff8fb8']].map(c=>`<div class="stamp"><div class="in">${art(c)}</div></div>`).join('');
+addEventListener('hashchange',route);menu();count();route();
+</script></body></html>
